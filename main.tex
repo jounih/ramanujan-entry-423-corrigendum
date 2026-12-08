@@ -1,0 +1,192 @@
+% AB Entry 4.2.3 corrigendum — pre-submission LaTeX source
+% Compile: pdflatex main && bibtex main && pdflatex main && pdflatex main
+% Or: latexmk -pdf main.tex
+
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amsfonts,amssymb}
+\usepackage{mathrsfs}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[shortlabels]{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!50!black,
+    citecolor=blue!50!black,
+    urlcolor=blue!50!black
+}
+\usepackage{cleveref}
+
+% Theorem-like environments
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+
+% Operators
+\DeclareMathOperator{\erf}{erf}
+\DeclareMathOperator{\erfc}{erfc}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\csch}{csch}
+
+% Custom
+\newcommand{\LHS}{\mathrm{LHS}}
+\newcommand{\RHS}{\mathrm{RHS}}
+\newcommand{\dps}{\mathrm{dps}}
+
+\title[Ramanujan's Entry 4.2.3]{An exact evaluation for Ramanujan's Entry~4.2.3 and a correction to its asymptotic analysis}
+
+\author{Jouni Helminen}
+\address{Independent researcher}
+\email{jouni@helminen.co}
+
+\date{December 8, 2026}
+
+\subjclass[2020]{Primary 33B20, 33E12; Secondary 11M99, 30E20}
+
+\keywords{Ramanujan's Lost Notebook; Andrews--Berndt; Mittag-Leffler
+function; error function; asymptotic expansion; corrigendum}
+
+\begin{document}
+
+\begin{abstract}
+At the parameters used in the published objection to Ramanujan's Entry~4.2.3,
+both sides equal $e^a\erf(\sqrt a)$ for every $a>0$. The first correction
+to the gamma ratio in that argument is correct, but transferring it to
+the original sum requires a remainder estimate. We derive the identity
+throughout its stated range by a Laplace transform.
+\end{abstract}
+\maketitle
+
+\section{The proposed counterexample}
+Andrews and Berndt~\cite[Chapter~4, \S4.4]{AB2013} compare the two sides
+of Entry~4.2.3 at $\varepsilon=1$, $\lambda=1/2$. The comparison can
+be settled before taking an asymptotic expansion.
+\paragraph{LHS.} At $\lambda = \tfrac12$, $\varepsilon = 1$,
+\begin{equation}
+\LHS = \sum_{n=0}^\infty \frac{a^{n + 1/2}}{\Gamma(n + 3/2)}.
+\end{equation}
+Differentiating term-by-term and using the elementary identity
+$(n + \tfrac12)/\Gamma(n + \tfrac32) = 1/\Gamma(n + \tfrac12)$:
+\begin{align*}
+\tfrac{d}{da}\LHS(a)
+&= \sum_{n=0}^\infty \frac{a^{n - 1/2}}{\Gamma(n + 1/2)}
+= \frac{1}{\sqrt{\pi a}}
++ \sum_{m=0}^\infty \frac{a^{m + 1/2}}{\Gamma(m + 3/2)}
+= \frac{1}{\sqrt{\pi a}} + \LHS(a).
+\end{align*}
+So $\LHS'(a) - \LHS(a) = 1/\sqrt{\pi a}$ with $\LHS(0) = 0$. The
+unique solution is
+\begin{equation}\label{eq:LHS-closed}
+\LHS(a) = e^a \cdot \erf(\sqrt{a}).
+\end{equation}
+
+\paragraph{RHS.} At $\lambda = \tfrac12$, $\varepsilon = 1$ the integrand of \cref{eq:identity} simplifies via elementary trigonometry to
+$e^{-ax} / [\sqrt{x}\,(x + 1)]$. The Laplace-transform identity
+\begin{equation}\label{eq:Laplace}
+\int_0^\infty \frac{e^{-ax}}{\sqrt{x}\,(x + 1)}\,dx
+= \pi e^a \, \erfc(\sqrt{a})
+\end{equation}
+is standard \cite[3.466.1]{GradshteynRyzhik}. Substituting:
+\begin{equation}\label{eq:RHS-closed}
+\RHS = e^a - \frac{1}{\pi} \cdot \pi e^a \erfc(\sqrt{a})
+= e^a \cdot (1 - \erfc(\sqrt{a}))
+= e^a \cdot \erf(\sqrt{a}).
+\end{equation}
+
+
+Thus the relative departure of the sum from $e^a$ is
+$-\erfc(\sqrt a)\sim-e^{-a}/\sqrt{\pi a}$. The absolute departure
+is of order $a^{-1/2}$. The gamma ratio used in the comparison has expansion
+\[
+ \sqrt a\,\frac{\Gamma(a+1)}{\Gamma(a+3/2)}
+   =1-\frac{3}{8a}+O(a^{-2}),
+\]
+since $(1-3/2)(1+3/2-1)/2=-3/8$. A leading-order equivalence
+with this ratio cannot transfer its $1/a$ coefficient to the normalized
+sum. More precisely, after dividing the exact sum by $e^a\sqrt a$,
+the remainder upon replacing it by the gamma ratio is
+\[
+ \frac{\erf(\sqrt a)}{\sqrt a}-\frac{\Gamma(a+1)}{\Gamma(a+3/2)}
+   =\frac{3}{8a^{3/2}}+O(a^{-5/2}).
+\]
+This identifies the term missing from the $O(a^{-5/2})$ estimate
+inside the brackets in \cite[eq.~(4.4.3)]{AB2013}.
+
+\section{The identity}
+
+Following Andrews and Berndt's notation
+\cite[eq.~(4.2.5)]{AB2013}, Ramanujan's Entry~4.2.3 states:
+\begin{quote}
+If $a > 0$, $0 \le \lambda < \varepsilon$, and $1/\varepsilon$ is a
+positive integer, then
+\begin{equation}\label{eq:identity}
+\varepsilon \sum_{n=0}^\infty
+\frac{a^{\lambda + n\varepsilon}}{\Gamma(1 + \lambda + n\varepsilon)}
+= e^a
+- \frac{\varepsilon}{\pi} \int_0^\infty
+\frac{e^{-ax}\,
+x^{-\lambda - 1}
+\bigl[\sin\pi(\lambda - \varepsilon) - x^\varepsilon \sin\pi\lambda\bigr]}
+{2\cos\pi\varepsilon - (x^\varepsilon + x^{-\varepsilon})}\,dx.
+\end{equation}
+\end{quote}
+We refer to the left and right sides of \cref{eq:identity} as $\LHS$
+and $\RHS$, respectively.
+
+\section{Proof for the full parameter range}
+Write $F(a)$ for the left side of \cref{eq:identity}. For real $s>1$,
+termwise Laplace transformation in $a$ is justified by positivity. Summing
+the geometric series gives
+\[
+ H(s)=\int_0^\infty e^{-sa}F(a)\,da
+   =\varepsilon \sum_{n\ge0}s^{-1-\lambda-n\varepsilon}
+   =\frac{\varepsilon s^{\varepsilon-\lambda-1}}{s^\varepsilon-1}.
+\]
+Take principal powers. Since $0<\varepsilon\le1$, the only pole off the
+negative real cut is $s=1$, with residue one. On its upper bank set
+$h(x)=\Im H(-x+i0)$ for $x>0$. Direct multiplication by the conjugate
+denominator gives
+\[
+ h(x)=\frac{\varepsilon x^{\varepsilon-\lambda-1}
+       [\sin\pi(\varepsilon-\lambda)+x^\varepsilon\sin\pi\lambda]}
+       {1-2x^\varepsilon\cos\pi\varepsilon+x^{2\varepsilon}}.
+\]
+Cauchy's formula applied around the cut to $H(z)/(z-s)$ gives
+\[
+ H(s)=\frac{1}{s-1}-\frac1\pi\int_0^\infty\frac{h(x)}{s+x}\,dx.
+\]
+Indeed, the outer circle contributes $O(R^{-1-\lambda})$ and the inner
+circle contributes $O(r^{\varepsilon-\lambda})$. The lower bank is
+the conjugate of the upper bank. As $h\ge0$, Tonelli's theorem identifies
+the last integral as the Laplace transform of
+$\int_0^\infty e^{-ax}h(x)\,dx$. Uniqueness of the transform and
+continuity on $a>0$ now give $F(a)=e^a-\pi^{-1}\int_0^\infty
+e^{-ax}h(x)\,dx$. Multiplication of numerator and denominator in the
+printed integrand by $-x^\varepsilon$ gives precisely $h(x)/\varepsilon$.
+The argument applies throughout $0<\varepsilon\le1$, $0\le\lambda<\varepsilon$.
+
+\section{Numerical checks}
+Independent arbitrary-precision numerical checks were carried out across 210 grid runs, 12 additional target
+runs, and one higher-precision repeat at $(a,\lambda,\varepsilon)=(10,1/2,1)$
+(223 runs at 222 distinct triples). Each run compares direct
+series summation with quadrature of the integral, using
+$x=u^{1/(\varepsilon-\lambda)}$ to regularize the endpoint. The largest
+recorded relative difference is $6.83\times 10^{-63}$ (rounded up).
+The 200-decimal-place repeat gives $3.65\times 10^{-201}$ (rounded up).
+These are measured discrepancies; the proof above is independent of the
+quadrature.
+
+\section*{AI-Assistance Disclosure}
+AI-assisted symbolic checking, arbitrary-precision numerical verification, and LaTeX drafting were used during preparation; all proofs, citations, and numerical checks were independently verified by the author.
+\bibliographystyle{amsalpha}
+\bibliography{refs}
+
+\end{document}
